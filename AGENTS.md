@@ -42,7 +42,7 @@ Also read `README.md` for the overall picture and the documents in `docs/`:
   - To try it by hand: `open -n --env KNOB_PORT=8799 --env AGENT_KNOB_CONFIG=<file> "mac/build/Agent Knob.app" --args --demo`. Without `--demo`, add a test `T3_URL`, a test `CODEX_HOME` and a test `CLAUDE_CONFIG_DIR`.
   - The installed app doesn't change when you modify the bridge: it must be reinstalled.
 - **Local secrets:** the knob's key and the T3 credentials are in the Keychain, under the `agent-knob` items. Don't read or print them. **Always start the bridge with `AGENT_KNOB_CONFIG` (this also applies to `tools/provision.py`) and `KNOB_PORT`** pointing to a test file and a test port: without them, you would use the real configuration and port 8787, which the app occupies.
-- **Crash:** the state of the tasks stays in the `coredump` partition; read it with `idf.py -C firmware coredump-info`.
+- **Crash:** the state of the tasks stays in the `coredump` partition; read it with `idf.py -C firmware coredump-info`. It contains the stacks of the tasks, which a crash also prints on the serial port: no password or key must be in a local variable, and neither output is to be shared or published.
 - **Board configuration:** `python tools/provision.py` asks for the Wi-Fi password: the user runs it. On a board that is already configured, pressing Return at every question sends only the key.
 - **`firmware/sdkconfig`** is generated: after a change to `sdkconfig.defaults` it must be deleted, otherwise the old settings remain.
 - **A new source file** in `firmware/main/` enters the build only after `idf.py -C firmware reconfigure`.

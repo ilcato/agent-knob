@@ -1,6 +1,5 @@
 /*
  * Knob (two switches, CW/CCW), PWR and BOOT buttons and haptic motor.
- * Reusable module: copy it into other apps.
  */
 #pragma once
 

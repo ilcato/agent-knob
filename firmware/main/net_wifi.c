@@ -74,7 +74,8 @@ esp_err_t net_wifi_start(const char *ssid, const char *password, net_wifi_cb_t c
     ESP_RETURN_ON_ERROR(esp_event_handler_register(IP_EVENT, IP_EVENT_STA_GOT_IP, event_handler, NULL),
                         TAG, "IP events");
 
-    wifi_config_t config = { 0 };
+    /* Not on the stack, which a crash prints on the serial port. */
+    static wifi_config_t config;
     /* The fields can be full without a terminator: the maximum length is that of Wi-Fi. */
     memcpy(config.sta.ssid, ssid, strnlen(ssid, sizeof(config.sta.ssid)));
     memcpy(config.sta.password, password, strnlen(password, sizeof(config.sta.password)));

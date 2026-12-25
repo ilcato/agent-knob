@@ -11,8 +11,10 @@
 #include "app_config.h"
 #include "bridge_client.h"
 #include "esp_app_desc.h"
+#include "esp_attr.h"
 #include "esp_heap_caps.h"
 #include "esp_log.h"
+#include "esp_system.h"
 #include "freertos/FreeRTOS.h"
 #include "freertos/queue.h"
 #include "imu.h"
@@ -190,6 +192,19 @@ static void read_touch(lv_indev_t *indev, lv_indev_data_t *data)
     }
 }
 
+/* If the panel doesn't answer, for example because its cable is not connected, its driver
+ * (esp_lcd_co5300 2.0.2) crashes while cleaning up. After two attempts the board stays still, instead
+ * of restarting forever and writing a coredump every time. Turning it off and on tries again. */
+static RTC_NOINIT_ATTR uint32_t s_display_attempts;
+
+static bool display_keeps_crashing(void)
+{
+    if (esp_reset_reason() != ESP_RST_PANIC) {
+        s_display_attempts = 0;
+    }
+    return ++s_display_attempts > 2;
+}
+
 static bool start_interface(void)
 {
     static const ui_platform_t PLATFORM = {
@@ -206,7 +221,11 @@ static bool start_interface(void)
     };
     /* The screens are composed in the LVGL task: snprintf and text measurements need space. */
     display_cfg.adapter_config.task_stack_size = 16 * 1024;
+    if (display_keeps_crashing()) {
+        return false;
+    }
     lv_display_t *display = knob_board_display_start(&display_cfg);
+    s_display_attempts = 0;
     if (display == NULL || !knob_board_display_lock(-1)) {
         return false;
     }
@@ -287,11 +306,12 @@ void app_main(void)
 {
     ESP_ERROR_CHECK(knob_board_prepare());
 
-    app_config_t config;
+    /* Not on the stack: a crash prints it on the serial port and saves it in the coredump. */
+    static app_config_t config;
     bool configured;
     ESP_ERROR_CHECK(app_config_load(&config, &configured));
     if (!start_interface()) {
-        ESP_LOGE(TAG, "display/touch startup failed");
+        ESP_LOGE(TAG, "display/touch startup failed: check the display cable");
         return;
     }
     QueueHandle_t knob_events;

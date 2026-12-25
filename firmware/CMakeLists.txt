@@ -17,7 +17,7 @@ list(APPEND SDKCONFIG_DEFAULTS
     "${CMAKE_CURRENT_LIST_DIR}/sdkconfig.defaults")
 
 # Version sent to the bridge in the greeting.
-set(PROJECT_VER "1.0.0")
+set(PROJECT_VER "1.0.1")
 
 include($ENV{IDF_PATH}/tools/cmake/project.cmake)
 project(agent_knob)

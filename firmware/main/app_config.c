@@ -188,7 +188,8 @@ static void handle_line(const char *line)
         return;
     }
     line += strlen(PREFIX);
-    app_config_t config;
+    /* Not on the stack, which a crash prints on the serial port. */
+    static app_config_t config;
     read_config(&config);
     if (strcmp(line, "?") == 0) {
         printf(PREFIX "ready %s %s\n", esp_app_get_description()->version,
