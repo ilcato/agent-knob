@@ -1,0 +1,19 @@
+# ESP-IDF output
+**/build/
+**/build_*/
+**/managed_components/
+**/sdkconfig
+**/sdkconfig.old
+**/__pycache__/
+**/.cache/
+
+# Swift bridge
+**/.build/
+**/.swiftpm/
+
+# Node
+**/node_modules/
+
+# Local
+.tools/
+.DS_Store

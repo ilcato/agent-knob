@@ -1,0 +1,22 @@
+{
+  "name": "agent-knob-e2e",
+  "private": true,
+  "description": "End-to-end tests: the real knob interface and the real bridge, against fake programs",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "test": "./run.sh",
+    "knob": "node fake-knob.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "ws": "^8.23.4"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "@types/ws": "^8.18.2",
+    "typescript": "^5.9.0"
+  }
+}

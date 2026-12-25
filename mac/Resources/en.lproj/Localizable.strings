@@ -1,0 +1,97 @@
+/* To add a language: copy this folder, for example to it.lproj, and translate the values. */
+
+"app.name" = "Agent Knob";
+
+/* Bridge not running */
+"bridge.starting" = "Starting…";
+"bridge.stopped" = "The bridge stopped. Restarting it…";
+"bridge.port" = "Port %@ is in use, maybe by another bridge";
+"bridge.keychain" = "No access to the Keychain";
+
+/* State of a program, after its name: "T3 Code: Connected" */
+"source.connecting" = "Connecting…";
+"source.online" = "Connected";
+"source.offline" = "Not responding";
+"source.notconnected" = "Not connected";
+"source.notrunning" = "Not running";
+"source.incompatible" = "Version not supported, update it or Agent Knob";
+"source.revoked" = "Needs connecting again";
+"source.incomplete" = "Permissions incomplete, connect it again";
+"source.demo" = "Sample data";
+
+"knob.connected" = "Knob: Connected";
+"knob.disconnected" = "Knob: Not connected";
+"knob.several" = "Knobs connected: %d";
+
+"agents.waiting" = "Waiting for you: %d";
+"agents.error" = "Errors: %d";
+"agents.running" = "Working: %d";
+"agents.done" = "Done: %d";
+"agents.idle" = "Idle: %d";
+
+"menu.connect" = "Connect…";
+"menu.disconnect" = "Disconnect…";
+"menu.restart" = "Restart Now";
+"menu.answers.history" = "Show Knob History";
+"menu.login" = "Open at Login";
+"menu.login.approve" = "Allow in System Settings…";
+"menu.key" = "Replace Knob Key…";
+"menu.log" = "Show Log";
+"menu.quit" = "Quit Agent Knob";
+
+"login.failed" = "Couldn’t change Open at Login";
+
+"key.title" = "Replace the knob key?";
+"key.detail" = "The knob disconnects within 15 seconds. To use it again, connect it over USB and run tools/provision.py.";
+"key.confirm" = "Replace";
+"key.cancel" = "Cancel";
+"key.done" = "New key saved";
+"key.done.detail" = "Now connect the knob over USB and run tools/provision.py.";
+"key.failed" = "Couldn’t replace the key";
+
+/* Connecting a program. The texts that end with its id are only its own, and can be missing. */
+"connect.title" = "Connect %@";
+"connect.about" = "Agent Knob will show the agents running in %@ on the knob.";
+"connect.incomplete" = "The access Agent Knob has now doesn’t include everything it needs. Connect it again to replace it.";
+"connect.incomplete.t3" = "The access Agent Knob has now doesn’t include both permissions it needs. One new code replaces it. Then, in %1$@, delete the old “agent-knob” client.";
+"connect.about.t3" = "On the knob you’ll see your %1$@ agents and what they’re asking, and you’ll be able to approve or decline requests, answer questions and stop an agent. Agent Knob sends %1$@ only what you confirm on the knob.\n\nThe access it needs is broader: whoever holds it can also start and change your tasks. It’s kept on this Mac, and you can remove it at any time.";
+"connect.about.codex" = "On the knob you’ll see the %1$@ sessions open in your terminals and what they’re asking, and you’ll be able to approve or decline requests, answer questions and stop a session. A request appears in the terminal and on the knob at the same time, and the first answer counts.\n\nAgent Knob connects to the service that %1$@ turns on by itself when you open “codex” in a terminal. Sessions started with “--no-daemon” don’t show up.\n\nThat service has no limited access: whoever connects to it can also start sessions and run commands. Agent Knob sends it only what you confirm on the knob. %1$@ tells OpenAI which apps use the service, so “agent-knob” will be one of them.";
+"connect.about.claude" = "On the knob you’ll see the %1$@ sessions open in your terminals and in the Claude desktop app, and what they’re asking, and you’ll be able to approve or decline requests and answer questions. A request appears on the computer and on the knob at the same time, and the first answer counts. %1$@ can’t be stopped from another app, so the knob doesn’t offer it.\n\nSessions started by another app, such as T3 Code, don’t show up here.";
+"connect.settings" = "To receive requests, Agent Knob adds these lines to %@. Everything else in the file stays as it is, and Disconnect… removes them.";
+"connect.steps" = "Create a code in %@ and paste it here.";
+"connect.steps.t3" = "1. In T3 Code, open Settings → Sharing & access → Authorized clients and choose Create link.\n2. Leave two permissions on, “View environment” and “Operate tasks”. Agent Knob needs both.\n3. Paste the code or the link here within 5 minutes.";
+"connect.field" = "Code or link";
+"connect.submit" = "Connect";
+"connect.cancel" = "Cancel";
+"connect.close" = "Close";
+"connect.done" = "Connected to %@";
+"connect.done.detail" = "Your agents will show up in a few seconds.";
+"connect.done.closed" = "%@ isn’t running";
+"connect.done.closed.detail" = "Agent Knob will connect as soon as you open it.";
+"connect.done.closed.detail.codex" = "Open “codex” in a terminal: Agent Knob connects by itself.";
+"connect.done.offline" = "%@ isn’t responding";
+"connect.done.offline.detail" = "Agent Knob keeps trying. The menu shows when it connects.";
+"connect.done.incompatible" = "Couldn’t read %@";
+"connect.error.invalid" = "That isn’t a valid code or link. Copy it again in full.";
+"connect.error.rejected" = "The code is wrong, expired or already used. Create a new one in %@.";
+"connect.error.unreachable" = "%@ isn’t responding. Check that it’s open, then try again.";
+"connect.error.incompatible" = "This version of %1$@ isn’t supported. Update %1$@ or Agent Knob.";
+"connect.error.notinstalled" = "Couldn’t find %@ on this Mac. Install it, then try again.";
+"connect.error.settings" = "Couldn’t read or change the %@ settings, so they’re still as they were. The log has the details.";
+"connect.error.settingsdisabled" = "Hooks are turned off in the %@ settings (“disableAllHooks”), and Agent Knob needs one. Turn them on, then try again.";
+"connect.error.permissions" = "This code doesn’t include %@. Create a new one with all the permissions listed above.";
+"connect.error.leftover.t3" = "This one left an unused “agent-knob” client in %@, the last one added: you can delete it.";
+"connect.error.failed" = "Couldn’t connect. The log has the details.";
+
+"disconnect.title" = "Disconnect %@?";
+"disconnect.detail" = "Its agents disappear from the knob. You can connect it again at any time.";
+"disconnect.detail.t3" = "Its agents disappear from the knob, and Agent Knob forgets its access to %1$@. To connect again you’ll need a new code.\n\nThe access stays listed in %1$@ until you delete “agent-knob” from its authorized clients.";
+"disconnect.detail.claude" = "Its agents disappear from the knob, and Agent Knob removes its lines from the %1$@ settings. You can connect it again at any time.";
+"disconnect.leftover" = "%@ is disconnected, but its settings weren’t cleaned up";
+"disconnect.leftover.detail" = "Agent Knob couldn’t remove its lines. They do nothing while it’s disconnected, and you can delete them yourself: the log has the details.";
+"disconnect.confirm" = "Disconnect";
+"disconnect.failed" = "Couldn’t disconnect %@";
+
+/* The permissions, with the names they have in the program. The key ends with their internal name. */
+"permission.orchestration:read" = "“View environment”";
+"permission.orchestration:operate" = "“Operate tasks”";
